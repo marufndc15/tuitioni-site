@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="bn" data-language="bn" data-palette="pacific-blue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuitioni</title>
+<meta name="description" content="টিউশনির ক্লাস, হোমওয়ার্ক আর পরীক্ষার হিসাব এক জায়গায়। An Android app for private tutors and guardians.">
+<meta property="og:title" content="Tuitioni">
+<meta property="og:description" content="টিউশনির সব হিসাব এক জায়গায়">
+<meta property="og:image" content="https://marufndc15.github.io/tuitioni-site/icon.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="tools">
+    <button class="palette round" aria-label="রং বদলান"><i></i></button>
+    <button class="language" role="switch" aria-checked="false" aria-label="ভাষা: বাংলা"><span>অ</span><span>A</span></button>
+  </div>
+  <div class="welcome">
+    <div class="intro">
+      <h1>Tuitioni</h1>
+      <p class="tagline" lang="bn">টিউশনির সব হিসাব এক জায়গায়। গৃহশিক্ষক আর অভিভাবকের Android অ্যাপ।</p>
+      <p class="tagline" lang="en">All the records of private tuition in one place. An Android app for tutors and guardians.</p>
+      <a class="get" href="https://github.com/marufndc15/tuitioni-site/releases/latest/download/tuitioni.apk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="arrow" d="M12 3v11m-5-5 5 5 5-5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        <span lang="bn">অ্যাপ নামান</span><span lang="en">Get the app</span>
+      </a>
+      <p id="release"><span lang="bn">Android 7 বা নতুন</span><span lang="en">Android 7 or newer</span></p>
+      <div class="scan">
+        <img src="qr.svg" alt="QR">
+        <p lang="bn">পিসিতে আছেন? ফোনের ক্যামেরা দিয়ে স্ক্যান করলে পেজটা ফোনে খুলবে।</p>
+        <p lang="en">On a PC? Scan this with your phone's camera to open the page there.</p>
+      </div>
+    </div>
+    <svg id="cap-ring" viewBox="8 8 84 84" aria-hidden="true">
+      <defs>
+        <radialGradient id="glow"><stop offset="0" stop-color="#8ff0e6" stop-opacity=".38"/><stop offset="1" stop-color="#8ff0e6" stop-opacity="0"/></radialGradient>
+        <linearGradient id="progress" gradientUnits="userSpaceOnUse" x1="20" y1="70" x2="80" y2="30"><stop offset="0" stop-color="#5cf0cc"/><stop offset="1" stop-color="#22bcd8"/></linearGradient>
+        <linearGradient id="board" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe07a"/><stop offset="1" stop-color="#ffb020"/></linearGradient>
+      </defs>
+      <circle cx="50" cy="50" r="42" fill="url(#glow)"/>
+      <circle cx="50" cy="50" r="30.4" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="6.3"/>
+      <circle id="done" cx="50" cy="50" r="30.4" fill="none" stroke="url(#progress)" stroke-width="6.3" stroke-linecap="round" stroke-dasharray="134 400" transform="rotate(-90 50 50)"/>
+      <g id="sparks" fill="#ffd45e"><circle r="1.1" opacity="0"/><circle r="1.1" opacity="0"/><circle r="1.1" opacity="0"/><circle r="1.1" opacity="0"/><circle r="1.1" opacity="0"/><circle r="1.1" opacity="0"/><circle r="1.1" opacity="0"/><circle r="1.1" opacity="0"/><circle r="1.1" opacity="0"/><circle r="1.1" opacity="0"/><circle r="1.1" opacity="0"/><circle r="1.1" opacity="0"/></g>
+      <g id="cap">
+        <path d="M37.5 50.3 50 55.3 62.5 50.3V59C62.5 65.4 37.5 65.4 37.5 59z" fill="#fff"/>
+        <path d="M28 44.5 50 35.7 72 44.5 50 53.3z" fill="url(#board)"/>
+        <g id="tassel"><path d="M69.4 45.4V57" stroke="#ffbf38" stroke-width="1.9" stroke-linecap="round"/><circle cx="69.4" cy="59.2" r="2.4" fill="#ffbf38"/></g>
+      </g>
+    </svg>
+  </div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+</header>
+
+<main>
+  <section>
+    <h2><span lang="bn">যা যা করা যায়</span><span lang="en">What it does</span></h2>
+    <ul class="folders">
+      <li><i class="back"></i><i class="sheet"></i><i class="sheet"></i><div class="front">
+        <h3><span lang="bn">ক্লাসের হিসাব</span><span lang="en">Classes counted</span></h3>
+        <p lang="bn">কোন দিন ক্লাস হলো, কী পড়ানো হলো আর এই সাইকেলে কয়টা ক্লাস হলো, সব লেখা থাকে।</p>
+        <p lang="en">Which days had a class, what was taught, and how many classes this cycle has had.</p>
+      </div></li>
+      <li><i class="back"></i><i class="sheet"></i><i class="sheet"></i><div class="front">
+        <h3><span lang="bn">হোমওয়ার্ক ও পরীক্ষা</span><span lang="en">Homework and exams</span></h3>
+        <p lang="bn">হোমওয়ার্ক, পরীক্ষার সিলেবাস আর নম্বর এক জায়গায়। সময়মতো রিমাইন্ডারও আসে।</p>
+        <p lang="en">Homework, exam syllabus and marks in one place, with reminders in time.</p>
+      </div></li>
+      <li><i class="back"></i><i class="sheet"></i><i class="sheet"></i><div class="front">
+        <h3><span lang="bn">অভিভাবকও দেখেন</span><span lang="en">Guardians can follow</span></h3>
+        <p lang="bn">শিক্ষক একটা কোড দিলে অভিভাবক নিজের ফোনেই ক্লাস, হোমওয়ার্ক আর পরীক্ষা দেখতে পান।</p>
+        <p lang="en">With a code from the tutor, guardians see classes, homework and exams on their own phone.</p>
+      </div></li>
+      <li><i class="back"></i><i class="sheet"></i><i class="sheet"></i><div class="front">
+        <h3><span lang="bn">WhatsApp-এ সারাংশ</span><span lang="en">Summary on WhatsApp</span></h3>
+        <p lang="bn">কয়েক চাপে শিক্ষার্থীর সারাংশ বানিয়ে অভিভাবকের WhatsApp-এ পাঠান।</p>
+        <p lang="en">Make a student's summary in a few taps and send it to the guardian on WhatsApp.</p>
+      </div></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span lang="bn">যেভাবে বসাবেন</span><span lang="en">How to install</span></h2>
+    <ol class="steps">
+      <li><span lang="bn">Android ফোনে উপরের “অ্যাপ নামান” বোতামটি চাপুন।</span><span lang="en">Tap “Get the app” above on your Android phone.</span></li>
+      <li><span lang="bn">নামানো ফাইলটি খুলুন। ফোন “অজানা উৎস” থেকে বসানোর অনুমতি চাইলে এই ব্রাউজারকে অনুমতি দিন।</span><span lang="en">Open the downloaded file. If the phone asks, allow your browser to install apps.</span></li>
+      <li><span lang="bn">অ্যাপ খুলে “Sign in with Google” চাপুন, তারপর শিক্ষক না অভিভাবক, তা বেছে নিন। অভিভাবক হলে শিক্ষকের কাছ থেকে পাওয়া কোডটা দিন।</span><span lang="en">Open the app and tap “Sign in with Google”, then choose tutor or guardian. Guardians enter the code that the tutor gave them.</span></li>
+    </ol>
+  </section>
+
+  <section class="drive">
+    <h2><span lang="bn">আপনার তথ্য কে দেখেন</span><span lang="en">Who sees your records</span></h2>
+    <p lang="bn">শিক্ষক শুধু নিজের শিক্ষার্থীদের হিসাব দেখেন। অভিভাবক শুধু সেই শিক্ষার্থীর হিসাব দেখেন, যার কোড শিক্ষক তাঁকে দিয়েছেন। অ্যাপে বিজ্ঞাপন নেই, আর আপনার তথ্য বিক্রি করা হয় না। হিসাব ক্লাউডে (Google Firebase) সেভ থাকে, তাই গুগল অ্যাকাউন্ট যোগ করা থাকলে নতুন ফোনেও সব ফিরে পাবেন। <a href="https://tuition-app-45ad1.web.app/delete-account.html">অ্যাকাউন্ট আর তথ্য মোছা</a> যায় যেকোনো সময়।</p>
+    <p lang="en">Tutors see only their own students. Guardians see only a student whose code the tutor gave them. The app has no ads, and your data is not sold. Records are saved in the cloud (Google Firebase), so with a Google account you get everything back on a new phone. You can <a href="https://tuition-app-45ad1.web.app/delete-account.html#en">delete your account and data</a> at any time.</p>
+  </section>
+</main>
+<footer>
+  <span>Tuitioni</span>
+  <a href="privacy.html"><span lang="bn">গোপনীয়তা নীতি</span><span lang="en">Privacy policy</span></a>
+</footer>
+<script src="dots.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
